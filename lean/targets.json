@@ -24,6 +24,30 @@
           "value": "Magyar 与 Martin 提出这一蕴含关系，希望借此让他们的三部图版 Corrádi–Hajnal 定理适用于每部大小为任意正整数的平衡三部图。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive scale domain excludes zero and includes t = 1, whose first blow-up is isomorphic to the base. The empty base admits the empty factor.",
+        "correspondence": {
+          "conclusion": "The base graph has a triangle factor. The Lean proposition asserts this implication under the stated antecedent.",
+          "correspondence": "Finite vertex relabelling preserves adjacency and factors. The projection comap lifts adjacency, and the exact-one predicate expresses the spanning partition.",
+          "definitions": "Section 1.1, page 2, defines a triangle and vertex-disjoint coverage. Section 1.2, page 4, defines the uniform graph blow-up.",
+          "hypotheses": "The graph is finite and simple, t is positive, and the uniform blow-ups at scales t and t + 1 both have triangle factors.",
+          "reviewer": "site-review-G6SqZaIAYvNCBlA7ZnnrRRrqOLluvYjEnXpTOPgpl9s",
+          "scope": "This target registers Conjecture 5.1 as posed. The same section separately asks whether Theorem 1.2 holds with threshold N₀ = 1.",
+          "source_statement": "Conjecture 5.1, arXiv:1605.06647v1, §5, page 21, states descent from triangle covers at consecutive positive scales to a triangle cover of the base graph."
+        },
+        "dependencies": "The frozen file imports Mathlib.Combinatorics.SimpleGraph.Clique and uses Fin, Finset, SimpleGraph.comap and SimpleGraph.IsNClique.",
+        "domains": "The target quantifies over SimpleGraph (Fin n) for arbitrary natural n and over natural t subject to 0 < t.",
+        "evidence": {
+          "audit_sha256": "7d5719a369c3d2d5205df8e90e29d021eb636e112b70755eed2926b51867008d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6927f9c033e9be9a8147d7f29ed9c2249845662d33d22cc20bc56c60e4ebb4bc"
+        },
+        "nonvacuity": "K3 satisfies both factor hypotheses at every positive scale by taking a triangle at each clone index. The pinned 33-vertex example also realizes both premises at t = 2.",
+        "preparer": "site-publication-c68dad857ca7de9dc538360865aab105955eda47",
+        "reviewer": "site-review-G6SqZaIAYvNCBlA7ZnnrRRrqOLluvYjEnXpTOPgpl9s",
+        "source_sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb",
+        "target_digest": "727e8d7830af0ce0eb8026f6ece2fc226941f597ddbe6ce5de13ad589f7a8370"
+      },
       "source": {
         "authors": [
           "Csaba Magyar",
@@ -35,7 +59,7 @@
         "revision": "c68dad857ca7de9dc538360865aab105955eda47",
         "sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "727e8d7830af0ce0eb8026f6ece2fc226941f597ddbe6ce5de13ad589f7a8370"
     }
   }
