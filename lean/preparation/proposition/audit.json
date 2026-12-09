@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0, the empty family covers the empty vertex set uniquely at every required scale.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The graph in the conclusion is the same base graph quantified at the beginning.",
+      "definitions": "A finite vertex set can be bijectively relabelled by Fin n, preserving adjacency and a triangle partition.",
+      "dependencies": "Mathlib SimpleGraph supplies symmetric irreflexive adjacency, and Fin n supplies the finite label set.",
+      "hypotheses": "Finite simplicity supplies the graph domain. The conjecture adds no tripartition or degree restriction.",
+      "nonvacuity": "The arbitrary vertex count includes K3, which has a triangle factor before and after uniform blow-up.",
+      "quantifiers": "The target quantifies over every natural vertex count and every simple graph with that count.",
+      "scope_and_credit": "Magyar and Martin state the conjecture for a graph in §5. The balanced tripartite class belongs to Theorem 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive domain starts at t = 1. The empty-clone construction at t = 0 is excluded from the claim.",
+      "clause": "positive-integer-scales",
+      "conclusion": "The same universally bound t determines both scales of the single descent implication.",
+      "definitions": "The condition 0 < t picks precisely positive integers from ℕ, and t + 1 is also positive.",
+      "dependencies": "The scale test and successor use natural-number order and addition in Lean.",
+      "hypotheses": "The antecedent begins with positivity of t and then requires both successive blow-up factors.",
+      "nonvacuity": "The domain includes t = 2, the value used by the fixed 33-vertex counterexample.",
+      "quantifiers": "The parameter t is universally quantified. The letter s denotes the arbitrary scale of the definition.",
+      "scope_and_credit": "Positivity is stated in Conjecture 5.1 on page 21. The scale s is explanatory notation for §1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 1 the projection is a graph isomorphism. At s = 0 there are no clone vertices.",
+      "clause": "uniform-blow-up",
+      "conclusion": "The resulting graph is the uniform blow-up on which the appropriate triangle factor is asserted.",
+      "definitions": "Comap along Prod.fst lifts precisely the original adjacencies, producing complete bipartite edges over an original edge.",
+      "dependencies": "SimpleGraph.comap defines adjacency by applying the projection to both endpoints. Fin s supplies the uniform size.",
+      "hypotheses": "Irreflexivity makes each clone set independent, and each pair over an original nonedge has no edges.",
+      "nonvacuity": "For an original edge and a positive scale, every pair of clones over its endpoints is adjacent.",
+      "quantifiers": "The definition assigns a copy of Fin s to every original vertex at the same scale s.",
+      "scope_and_credit": "The construction is the one in Magyar and Martin §1.2, page 4, with a complete bipartite graph over each edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family is valid on the empty graph. A graph with one vertex has no covering by three-vertex cliques.",
+      "clause": "triangle-factor",
+      "conclusion": "The same partition predicate supplies the two hypotheses and the conclusion on their respective graphs.",
+      "definitions": "IsNClique 3 says that each member is a set of three pairwise adjacent vertices, as required for a triangle.",
+      "dependencies": "Mathlib SimpleGraph.IsNClique expresses clique size, and the Finset witness expresses a finite partition.",
+      "hypotheses": "Existence of the unique member for each vertex enforces spanning coverage, and uniqueness enforces disjointness.",
+      "nonvacuity": "In K3 the family consisting of the entire vertex set covers each vertex exactly once.",
+      "quantifiers": "There exists a finite family of triangles. Every vertex lies in exactly one member of that family.",
+      "scope_and_credit": "The definition extends the disjoint covering described in §1.1, page 2, to the arbitrary graphs of Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t = 1 the first conjunct is equivalent to a factor in G via the one-clone graph isomorphism.",
+      "clause": "both-consecutive-premises",
+      "conclusion": "A single implication uses this conjunction as the antecedent for the base factor.",
+      "definitions": "Each conjunct uses the uniform blow-up of the same graph and the same spanning triangle-factor predicate.",
+      "dependencies": "The conjunction is built from the frozen blowUp and HasTriangleFactor definitions, with natural successor t + 1.",
+      "hypotheses": "The first scale is t and the second is precisely t + 1. The conjunction requires both covers simultaneously.",
+      "nonvacuity": "The fixed certificate records triangle factors in both the two-fold and three-fold blow-ups of its graph.",
+      "quantifiers": "Both factors refer to one fixed graph G and one positive t within the universal quantifiers.",
+      "scope_and_credit": "The two premises occur together in the printed Conjecture 5.1 on page 21. TrureTuring supplies the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph satisfies the consequent, and the one-fold blow-up gives the t = 1 immediate case.",
+      "clause": "base-graph-conclusion",
+      "conclusion": "The consequent is exactly a triangle factor of G, as in the sentence saying that G itself can be covered.",
+      "definitions": "HasTriangleFactor G applies the same coverage condition directly to the unblown graph.",
+      "dependencies": "The target depends on the two local definitions above. The later refutation is a separate imported declaration.",
+      "hypotheses": "The conclusion is reached after both the positivity guard and the conjunction of blow-up factors are supplied.",
+      "nonvacuity": "The pinned example realizes the hypotheses with 33 vertices and t = 2 while the base factor fails.",
+      "quantifiers": "The universal assertion requires a base factor for every graph and positive scale satisfying the two premises.",
+      "scope_and_credit": "The consequent belongs to Conjecture 5.1 by Magyar and Martin. The claim that Theorem 1.2 holds at all N is a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6927f9c033e9be9a8147d7f29ed9c2249845662d33d22cc20bc56c60e4ebb4bc",
+  "repository": "lean4human/L4H-20261209-171701-F018-MagyarMartinConjecture51ConsecutiveBlowUpTriangleFactors",
+  "reviewer_operation": "site-review-G6SqZaIAYvNCBlA7ZnnrRRrqOLluvYjEnXpTOPgpl9s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the graph domain, the positive integer parameter, the definition of uniform blow-up, the definition of a triangle factor, both antecedent covers, and the conclusion on the base graph. Comparison is with the printed Conjecture 5.1 and its definitions in §§1.1–1.2. The nearby question about Theorem 1.2 uses a partite minimum-degree hypothesis and is independently located in §5.",
+  "source_digest": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb",
+  "target_id": "proposition"
+}

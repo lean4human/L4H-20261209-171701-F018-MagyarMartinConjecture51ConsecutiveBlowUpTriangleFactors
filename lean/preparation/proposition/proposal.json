@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph and let $t$ be a positive integer.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (t : ℕ), 0 < t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $t$ be a positive integer. For each positive integer $s$",
+      "id": "positive-integer-scales",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (t : ℕ), 0 < t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G(s)$ replaces each vertex of $G$ by an independent set of $s$ vertices. Between two distinct sets, it has all possible edges if the original vertices are adjacent in $G$, and none otherwise.",
+      "id": "uniform-blow-up",
+      "lean_fragment": "def MagyarMartin51.blowUp {V : Type*} (G : SimpleGraph V) (t : ℕ) :\n    SimpleGraph (V × Fin t) :=\n  G.comap Prod.fst",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triangle factor is a partition of the entire vertex set into triangles.",
+      "id": "triangle-factor",
+      "lean_fragment": "def MagyarMartin51.HasTriangleFactor {V : Type*} (G : SimpleGraph V) : Prop :=\n  ∃ F : Finset (Finset V), (∀ T ∈ F, G.IsNClique 3 T) ∧\n    (∀ v : V, ∃! T, T ∈ F ∧ v ∈ T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $G(t)$ and $G(t+1)$ both have triangle factors,",
+      "id": "both-consecutive-premises",
+      "lean_fragment": "MagyarMartin51.HasTriangleFactor (MagyarMartin51.blowUp G t) ∧\n      MagyarMartin51.HasTriangleFactor (MagyarMartin51.blowUp G (t + 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both have triangle factors, must $G$ have a triangle factor?",
+      "id": "base-graph-conclusion",
+      "lean_fragment": "MagyarMartin51.HasTriangleFactor (MagyarMartin51.blowUp G (t + 1)) →\n    MagyarMartin51.HasTriangleFactor G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c68dad857ca7de9dc538360865aab105955eda47",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes Conjecture 5.1 for every finite simple graph and positive scale. It represents uniform blow-ups by the projection from clone vertices and triangle factors by spanning partitions into three-vertex cliques.",
+      "credit": "Csaba Magyar and Ryan R. Martin posed Conjecture 5.1 in §5, page 21 of arXiv:1605.06647v1. The cited TrureTuring declaration result supplies the later formal refutation at scale two.",
+      "motivation": "Magyar and Martin proposed descent from two consecutive uniform blow-ups as a way to remove the large-part threshold in their tripartite Corrádi–Hajnal theorem.",
+      "statement": "Let $G$ be a finite simple graph and let $t$ be a positive integer. For each positive integer $s$, write $G(s)$ for the uniform $s$-fold blow-up of $G$. If $G(t)$ and $G(t+1)$ both have triangle factors, must $G$ have a triangle factor?",
+      "title": "Triangle factors in consecutive graph blow-ups (Magyar–Martin Conjecture 5.1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标对任意有限简单图及任意正整数倍数表述猜想 5.1。均匀膨胀由克隆顶点向原顶点的投影给出，三角形因子是用三顶点团划分整个顶点集。",
+      "credit": "Csaba Magyar 和 Ryan R. Martin 在 arXiv:1605.06647v1 第 21 页第 5 节提出猜想 5.1。固定引用的 TrureTuring 声明 result 给出倍数取 2 时的形式化否证。",
+      "motivation": "Magyar 和 Martin 提出从两个连续倍数的均匀膨胀下降到原图，希望借此去掉三部图版 Corrádi–Hajnal 定理对部大小的下限。",
+      "statement": "设 $G$ 为有限简单图，$t$ 为正整数。对每个正整数 $s$，记 $G(s)$ 为 $G$ 的均匀 $s$ 倍膨胀。如果 $G(t)$ 和 $G(t+1)$ 都有三角形因子，那么 $G$ 是否也必有三角形因子？",
+      "title": "图的连续膨胀中的三角形因子（Magyar–Martin 猜想 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171701-F018-MagyarMartinConjecture51ConsecutiveBlowUpTriangleFactors",
+  "review_scope": {
+    "boundary_cases": "The positive scale domain excludes zero and includes t = 1, whose first blow-up is isomorphic to the base. The empty base admits the empty factor.",
+    "correspondence": {
+      "conclusion": "The base graph has a triangle factor. The Lean proposition asserts this implication under the stated antecedent.",
+      "correspondence": "Finite vertex relabelling preserves adjacency and factors. The projection comap lifts adjacency, and the exact-one predicate expresses the spanning partition.",
+      "definitions": "Section 1.1, page 2, defines a triangle and vertex-disjoint coverage. Section 1.2, page 4, defines the uniform graph blow-up.",
+      "hypotheses": "The graph is finite and simple, t is positive, and the uniform blow-ups at scales t and t + 1 both have triangle factors.",
+      "reviewer": "site-review-G6SqZaIAYvNCBlA7ZnnrRRrqOLluvYjEnXpTOPgpl9s",
+      "scope": "This target registers Conjecture 5.1 as posed. The same section separately asks whether Theorem 1.2 holds with threshold N₀ = 1.",
+      "source_statement": "Conjecture 5.1, arXiv:1605.06647v1, §5, page 21, states descent from triangle covers at consecutive positive scales to a triangle cover of the base graph."
+    },
+    "dependencies": "The frozen file imports Mathlib.Combinatorics.SimpleGraph.Clique and uses Fin, Finset, SimpleGraph.comap and SimpleGraph.IsNClique.",
+    "domains": "The target quantifies over SimpleGraph (Fin n) for arbitrary natural n and over natural t subject to 0 < t.",
+    "nonvacuity": "K3 satisfies both factor hypotheses at every positive scale by taking a triangle at each clone index. The pinned 33-vertex example also realizes both premises at t = 2.",
+    "preparer": "site-publication-c68dad857ca7de9dc538360865aab105955eda47",
+    "reviewer": "site-review-G6SqZaIAYvNCBlA7ZnnrRRrqOLluvYjEnXpTOPgpl9s",
+    "source_sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb",
+    "target_digest": "727e8d7830af0ce0eb8026f6ece2fc226941f597ddbe6ce5de13ad589f7a8370"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Csaba Magyar",
+      "Ryan R. Martin"
+    ],
+    "locator": "arXiv:1605.06647v1, §5 (An Open Problem), Conjecture 5.1, printed and PDF p. 21. Triangle coverings are defined in §1.1, p. 2, and blow-ups in §1.2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Csaba Magyar and Ryan R. Martin posed Conjecture 5.1. The cited fixed TrureTuring declaration refutes the conjecture with a 33-vertex graph whose two-fold and three-fold blow-ups have triangle factors and whose base graph has no triangle factor.",
+    "revision": "c68dad857ca7de9dc538360865aab105955eda47",
+    "sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb"
+  },
+  "source_digest": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb",
+  "sources": {
+    "README.md": {
+      "sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\n/-- A partition of the vertex set into three-vertex cliques. -/\ndef MagyarMartin51.HasTriangleFactor {V : Type*} (G : SimpleGraph V) : Prop :=\n  ∃ F : Finset (Finset V), (∀ T ∈ F, G.IsNClique 3 T) ∧\n    (∀ v : V, ∃! T, T ∈ F ∧ v ∈ T)\n\n/-- Two vertices in the uniform blow-up are adjacent when their originals are adjacent. -/\ndef MagyarMartin51.blowUp {V : Type*} (G : SimpleGraph V) (t : ℕ) :\n    SimpleGraph (V × Fin t) :=\n  G.comap Prod.fst\n\n/-- Magyar–Martin, arXiv:1605.06647v1, Conjecture 5.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (t : ℕ), 0 < t →\n    MagyarMartin51.HasTriangleFactor (MagyarMartin51.blowUp G t) ∧\n      MagyarMartin51.HasTriangleFactor (MagyarMartin51.blowUp G (t + 1)) →\n    MagyarMartin51.HasTriangleFactor G\n",
+    "state": "preparing",
+    "target_digest": "727e8d7830af0ce0eb8026f6ece2fc226941f597ddbe6ce5de13ad589f7a8370"
+  },
+  "target_id": "proposition"
+}
