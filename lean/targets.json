@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171701-F018-MagyarMartinConjecture51ConsecutiveBlowUpTriangleFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph and let $t$ be a positive integer. For each positive integer $s$, write $G(s)$ for the uniform $s$-fold blow-up of $G$. If $G(t)$ and $G(t+1)$ both have triangle factors, must $G$ have a triangle factor?",
+          "title": "Triangle factors in consecutive graph blow-ups (Magyar–Martin Conjecture 5.1)",
+          "value": "Magyar and Martin proposed this implication as a way to extend their tripartite Corrádi–Hajnal theorem to all positive part sizes."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，$t$ 为正整数。对每个正整数 $s$，记 $G(s)$ 为 $G$ 的均匀 $s$ 倍膨胀。如果 $G(t)$ 和 $G(t+1)$ 都有三角形因子，那么 $G$ 是否也必有三角形因子？",
+          "title": "图的连续膨胀中的三角形因子（Magyar–Martin 猜想 5.1）",
+          "value": "Magyar 与 Martin 提出这一蕴含关系，希望借此让他们的三部图版 Corrádi–Hajnal 定理适用于每部大小为任意正整数的平衡三部图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Csaba Magyar",
+          "Ryan R. Martin"
+        ],
+        "locator": "arXiv:1605.06647v1, §5 (An Open Problem), Conjecture 5.1, printed and PDF p. 21. Triangle coverings are defined in §1.1, p. 2, and blow-ups in §1.2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Csaba Magyar and Ryan R. Martin posed Conjecture 5.1. The cited fixed TrureTuring declaration refutes the conjecture with a 33-vertex graph whose two-fold and three-fold blow-ups have triangle factors and whose base graph has no triangle factor.",
+        "revision": "c68dad857ca7de9dc538360865aab105955eda47",
+        "sha256": "4dad11ce80cd3fbb9271cdec10ad06b543db3da13a3eb2b3d0ab7c3494074bfb"
+      },
+      "state": "preparing",
+      "target_digest": "727e8d7830af0ce0eb8026f6ece2fc226941f597ddbe6ce5de13ad589f7a8370"
+    }
+  }
 }
